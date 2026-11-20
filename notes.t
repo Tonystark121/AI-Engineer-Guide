@@ -59,29 +59,58 @@ In LangChain "models" are the core interfaces through which you interact with ai
 
     max_complete_tokens: 
 
-Open Source Models: freely available AI models that can be downloadable
-
-
-Accordiing to definition: Language Models are of two types
-    LLM -> general purpose models response to any NLP query whether text, code, Summarization, etc.
-    ChatModels -> highly focused on conversation task. take multiple input and give response in text
-
-    LLM vs ChatModels ******
-        1. Purpose:  Free Form text generation, optimized for multi turn conversation
-        2. Training Data: General text corpora(Books, articles) , Fine tuned on chat datasets
-        3. Memory & Context: No built in memory, Support Structured conversation history
-        4. Role & Awareness: No understanding of user & assistant roles,  understand system, user, & assistant roles
-        5. Example Models:  
+Open Source Models: freely available AI models that can be downloaded, modified, fine-tuned, and deployed without restriction from a central provider. unlike closed source model such as OpenAI, etc they allowfull control & customization
 
 ######### Prompts.   ############
 with LangChain we can add following types of prompts to increase user experience with chatbots
 1. Dynamic & Resuseable Prompts 2. Role based Prompts  3. Few Shots Prompts
 
+It is a structure way to create prompt templates dynamically by inserting varaibles into a predefined templates. Instead of hardcoding prompts, Prompts templates allow you to define placeholder that can be filled in at runtime with different inputs
+
+This make it dynamic, resuseable, flexibale, easy to manage, especially when working with dynamic user inputs or automated workflows
+
+
+Why use prompt templates over fString?
+
+1. Default Validation
+2. Resuseable
+3. LangChain Ecosystem
+
+Models (Invoke) : Single Messages (Single turn or stand alone messages)
+                       1.  Static.       2. Dynamic (PromptTemplates)
+
+                  List of Messages(Multi Turn Conversation)
+                       1. Static Messages (System Message, Human Message, AI Message)
+                       2. Dynamic (ChatPromptTemplates)
+
+
+Message placeholder:
+    dynamically add input in a prompt template.
 
 
 ######### CHAINS.   ###########
 
 it is a concept to create pipeline such that output of previous response is auto passed to next chain
+
+
+
+######## Structured Outputs. ##############
+
+structure output refers to output from LLM in a well defined data format (json, xml, etc) rather than text. This make model data easier to parse and work programmatically.
+
+Uses: Data Extraction, API Buildinds, Agents.
+
+to define proper schema for response type, we generally use TypeDict which clearly state the format in which answer should be generated. But the only issue is its not validate the schema means if due to ballunation LLM generate wrong response it can accept it as well. 
+
+To overcome this issue, we use pydantic: It is a data validation and data parsing library for python. it ensure data is structured, type-safe, 
+
+using with_structured_output provide two method:  json method (which deal output in json structure prefered my model Claude, gemini) another is function calling (which return data in function call prefered by OPENAI agents)
+
+
+Output Parser -> it help to convert raw LLM response into structured format like JSON, CSV, pydantic model, more. They ensure consistency, validation, and ease use in application
+
+types: 
+    StrOutputParser -> 
 
 
 ###### Indexes   ##########

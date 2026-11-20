@@ -1,0 +1,17 @@
+{
+    "name": null,
+    "input_variables": [
+        "length_input",
+        "paper_input",
+        "style_input"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\n        Please Summarize the research paper titled \"{paper_input}\" with the following specifications:\n        Explanation Style: \"{style_input}\",\n        Explanation length: \"{length_input}\"\n\n    1. Mathematical details: include relevant mathematical equations if present in the paper. Explain the mathematical concepts using simple, intuitive code snippets, where applicable\n    2. Analogies: Use simple analogies to simplify complex topics. If certain info is not present in the paper don't guess or hallucinate respond with insufficient knowledge available.\n\n    Ensure the summary is clear, accurate, & aligned with the provided style in input length.\n",
+    "template_format": "f-string",
+    "validate_template": true,
+    "_type": "prompt"
+}
