@@ -127,3 +127,19 @@ LLM API calls are stateless. the memory feature in langchain help to solve this 
 ######## Agents  #########
 
 chatbots with reasoning and decision capibility and having access to external tools are termed as agents.
+
+
+
+
+
+###### When creating a PDF Loader 
+Here are the components Involve: First Upload Document -> Split Document -> Generate Embedding -> Store In DB -> Retrieval -> LLM -> Parser
+LLM is a very smaller part of the whole process.
+
+Now whenever we are creating AI application there are some which will always be used:
+
+1. Prompt creation & giving input to LLM
+2. while text reader everytime doing retrieval and generating attaching with query. so they analayse the scenario and created chains for every such scenario
+
+
+Runnable -> There are two types of runnables [Task Specific, Primitive Runnables]

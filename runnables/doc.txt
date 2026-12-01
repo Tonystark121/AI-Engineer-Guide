@@ -1,0 +1,151 @@
+Retrieval-Augmented Generation (RAG)
+1. What is RAG?
+
+Retrieval-Augmented Generation (RAG) is an AI technique that combines information retrieval with large language models (LLMs) to generate accurate and contextually relevant responses.
+
+Instead of relying only on the knowledge stored during model training, RAG retrieves relevant information from external documents, databases, or knowledge bases and provides that information to the language model as context.
+
+RAG helps reduce hallucinations and allows AI systems to answer questions using private, domain-specific, and up-to-date information.
+
+2. How RAG Works
+
+A typical RAG system consists of two main stages: indexing and retrieval-generation.
+
+Indexing Stage
+Document Loading: Documents such as PDF files, text files, Word documents, and web pages are loaded into the system.
+Text Splitting: Large documents are divided into smaller chunks to make retrieval more efficient.
+Embedding Generation: Each text chunk is converted into a numerical vector using an embedding model.
+Vector Storage: The generated embeddings are stored in a vector database such as FAISS, Chroma, or Pinecone.
+Retrieval and Generation Stage
+User Query: The user submits a question to the RAG system.
+Query Embedding: The question is converted into a vector using the same embedding model.
+Similarity Search: The vector database searches for document chunks that are semantically similar to the question.
+Context Preparation: The retrieved document chunks are combined into a context.
+Response Generation: The context and user question are sent to an LLM.
+Final Answer: The language model generates a response based on the retrieved information.
+3. Important Components of RAG
+Document Loaders
+
+Document loaders extract information from different file formats. LangChain provides loaders for PDF, TXT, CSV, Word, and other document types.
+
+Text Splitters
+
+Text splitters divide large documents into smaller chunks. RecursiveCharacterTextSplitter is commonly used in LangChain.
+
+Two important parameters are:
+
+Chunk Size: Defines the maximum size of each text chunk.
+Chunk Overlap: Defines how much text is shared between consecutive chunks.
+
+For example, a chunk size of 500 and overlap of 50 means each chunk contains approximately 500 characters, with 50 characters overlapping between adjacent chunks.
+
+Embeddings
+
+Embeddings convert text into numerical vectors that represent semantic meaning.
+
+Popular embedding models include:
+
+Sentence Transformers
+OpenAI Embeddings
+Hugging Face Embeddings
+Cohere Embeddings
+Vector Databases
+
+Vector databases store embeddings and enable similarity searches.
+
+Popular vector databases include:
+
+FAISS
+Chroma
+Pinecone
+Weaviate
+Milvus
+
+FAISS is a library developed by Meta for efficient similarity search and clustering of dense vectors.
+
+Large Language Models
+
+Large Language Models generate natural language responses using the retrieved context.
+
+Examples include:
+
+Claude by Anthropic
+GPT models by OpenAI
+Gemini by Google
+Llama by Meta
+4. Advantages of RAG
+Reduces hallucinations by providing relevant external information.
+Allows LLMs to access private and domain-specific knowledge.
+Makes it easier to update information without retraining the model.
+Improves the relevance and accuracy of responses.
+Can reduce the cost compared with fine-tuning large language models for frequently changing knowledge.
+Supports document-based question answering.
+5. Limitations of RAG
+Poor-quality documents can result in inaccurate answers.
+Incorrect chunk sizes can reduce retrieval quality.
+Embedding models may fail to capture some domain-specific meanings.
+Retrieving irrelevant documents can reduce answer quality.
+Large document collections may require significant storage and computational resources.
+The language model may still generate incorrect information even when relevant context is provided.
+6. Applications of RAG
+
+RAG is used in many real-world applications.
+
+Customer Support Chatbots
+
+RAG-powered chatbots retrieve information from company documentation, FAQs, and product manuals to answer customer questions.
+
+Healthcare Information Systems
+
+RAG can retrieve relevant information from medical research papers and healthcare documentation to support information retrieval.
+
+Legal Document Analysis
+
+Law firms can use RAG systems to search contracts, legal documents, and case files.
+
+Educational Assistants
+
+Students can ask questions about textbooks, lecture notes, and study materials.
+
+Enterprise Knowledge Management
+
+Organizations can build internal assistants that search company policies, reports, and documentation.
+
+7. RAG vs Fine-Tuning
+
+RAG and fine-tuning are two different approaches to improving the capabilities of language models.
+
+RAG provides external information to the model at query time, whereas fine-tuning updates the model's parameters using additional training data.
+
+RAG is generally useful when information changes frequently or when a model needs access to private documents.
+
+Fine-tuning is useful when a model needs to learn a particular style, behavior, or specialized task.
+
+8. LangChain and RAG
+
+LangChain is a framework for building applications powered by large language models.
+
+It provides tools for implementing RAG workflows, including:
+
+Document loaders for reading files.
+Text splitters for dividing documents.
+Embedding integrations for generating vectors.
+Vector stores for storing and retrieving embeddings.
+Retrievers for finding relevant documents.
+Chat models for generating responses.
+
+A typical LangChain RAG pipeline follows this sequence:
+
+Document Loading → Text Splitting → Embeddings → FAISS Vector Store → Retriever → LLM → Final Answer.
+
+9. Key Takeaways
+RAG combines information retrieval with language generation.
+Documents are split into chunks before generating embeddings.
+Embeddings represent the semantic meaning of text as numerical vectors.
+Vector databases such as FAISS store embeddings and perform similarity searches.
+A retriever selects relevant document chunks based on the user's query.
+The retrieved context is passed to an LLM to generate an answer.
+RAG improves access to external knowledge without requiring model retraining.
+LangChain simplifies the development of RAG applications in Python.
+RAG is widely used in chatbots, document search, education, healthcare information retrieval, and enterprise knowledge management.
+Retrieval quality and document quality are critical factors in building an effective RAG system.
